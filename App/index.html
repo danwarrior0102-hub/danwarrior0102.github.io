@@ -1,0 +1,205 @@
+<html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GYM NEXUM | Sistema Integral</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>GYM NEXUM</h1>
+  <span>ECATEPEC · NEVER GIVE UP</span>
+</div>
+
+<div class="container">
+
+  <!-- ASISTENCIA -->
+  <div class="section">
+    <div class="section-title">Asistencia QR</div>
+    <div class="qr-box" id="readerAsistencia"></div>
+    <input id="qr_asistencia" readonly>
+  </div>
+
+  <!-- USUARIOS -->
+  <div class="section">
+    <div class="section-title">Usuarios</div>
+    <input id="u_nombre" placeholder="Nombre">
+    <input id="u_edad" placeholder="Edad">
+    <input id="u_email" placeholder="Email">
+    <button onclick="agregarUsuario()">Agregar</button>
+
+    <table>
+      <thead>
+        <tr><th>Nombre</th><th>Edad</th><th>Email</th><th></th></tr>
+      </thead>
+      <tbody id="tablaUsuarios"></tbody>
+    </table>
+  </div>
+
+  <!-- PRODUCTOS -->
+  <div class="section">
+    <div class="section-title">Productos</div>
+    <input id="p_qr" placeholder="QR">
+    <input id="p_nombre" placeholder="Producto">
+    <input id="p_precio" placeholder="Precio">
+    <button onclick="agregarProducto()">Agregar</button>
+
+    <table>
+      <thead>
+        <tr><th>QR</th><th>Producto</th><th>Precio</th><th></th></tr>
+      </thead>
+      <tbody id="tablaProductos"></tbody>
+    </table>
+  </div>
+
+  <!-- FACTURA -->
+  <div class="section" id="factura">
+    <div class="section-title">Facturación</div>
+
+    <table>
+      <thead><tr><th>Producto</th><th>Precio</th></tr></thead>
+      <tbody id="facturaBody"></tbody>
+    </table>
+
+    <h3>Total: $<span id="total">0</span></h3>
+    <button onclick="descargarPDF()">Descargar PDF</button>
+  </div>
+
+  <!-- QR PRODUCTOS -->
+  <div class="section">
+    <div class="section-title">Escaneo QR Productos</div>
+    <div class="qr-box" id="readerProducto"></div>
+  </div>
+
+  <!-- INFORMACIÓN COMPLETA (TODO SE CONSERVA) -->
+  <!-- Información General, Misión, Servicios, Entrenadores, Planes, Programas, Tecnología, Beneficios -->
+  <!-- (exactamente igual que tu código original) -->
+
+</div>
+  <div class="section">
+  <div class="section-title">Información General</div>
+
+  <p><strong>Nombre del gimnasio:</strong> In Gym</p>
+  <p><strong>Eslogan:</strong> Entrena hoy, supera tus límites</p>
+  <p><strong>Ubicación:</strong> Calle Fitness #152, Col. Deportiva</p>
+  <p><strong>Teléfono:</strong> 55 1234 5678</p>
+  <p><strong>Correo:</strong> contacto@ingym.com</p>
+  <p><strong>Horario:</strong></p>
+  <ul>
+    <li>Lunes a Viernes: 6:00 AM – 10:00 PM</li>
+    <li>Sábados: 7:00 AM – 8:00 PM</li>
+    <li>Domingos: 8:00 AM – 4:00 PM</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title">Misión y Visión</div>
+
+  <p><strong>Misión:</strong> Brindar un espacio seguro, moderno y motivador donde los usuarios puedan mejorar su condición física y salud mediante programas personalizados.</p>
+
+  <p><strong>Visión:</strong> Convertirse en el gimnasio líder de la región, reconocido por su innovación tecnológica, calidad humana y resultados reales.</p>
+</div>
+
+<div class="section">
+  <div class="section-title">Servicios Disponibles</div>
+
+  <ul>
+    <li>🏋️ Entrenamiento personalizado</li>
+    <li>🔥 Clases HIIT y funcional</li>
+    <li>🧘 Yoga, pilates y estiramiento</li>
+    <li>🚴 Spinning y cardio avanzado</li>
+    <li>🥊 Boxeo fitness</li>
+    <li>💆 Zona de recuperación y masajes</li>
+    <li>❄ Crioterapia</li>
+    <li>🥤 Barra de suplementos</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title">Entrenadores Certificados</div>
+
+  <ul>
+    <li><strong>María López</strong> – Fuerza y acondicionamiento (8 años)</li>
+    <li><strong>David Ramírez</strong> – HIIT y funcional (5 años)</li>
+    <li><strong>Carla Méndez</strong> – Yoga y bienestar integral (7 años)</li>
+    <li><strong>Jorge Salinas</strong> – Boxeo fitness y resistencia</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title">Planes de Membresía</div>
+
+  <table border="1" width="100%">
+    <tr>
+      <th>Plan</th>
+      <th>Precio</th>
+      <th>Incluye</th>
+    </tr>
+    <tr>
+      <td>Básico</td>
+      <td>$499 MXN</td>
+      <td>Acceso al gym y cardio</td>
+    </tr>
+    <tr>
+      <td>Completo</td>
+      <td>$799 MXN</td>
+      <td>Gym + clases grupales</td>
+    </tr>
+    <tr>
+      <td>Premium</td>
+      <td>$1,099 MXN</td>
+      <td>Todo + entrenador personal</td>
+    </tr>
+  </table>
+</div>
+
+<div class="section">
+  <div class="section-title">Programas Especiales</div>
+
+  <ul>
+    <li>🏆 Reto 8 semanas – Transformación total</li>
+    <li>🔥 Programa quema grasa</li>
+    <li>💪 Volumen y fuerza</li>
+    <li>🧠 Bienestar físico y mental</li>
+    <li>👥 Planes para parejas</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title">Tecnología In Gym</div>
+
+  <p>In Gym cuenta con una plataforma digital donde los usuarios pueden:</p>
+
+  <ul>
+    <li>📲 Registrar asistencia con QR</li>
+    <li>📊 Ver progreso físico</li>
+    <li>📝 Consultar rutinas</li>
+    <li>⏰ Agendar clases</li>
+    <li>🔔 Recibir notificaciones</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title">Beneficios Adicionales</div>
+
+  <ul>
+    <li>🚗 Estacionamiento gratuito</li>
+    <li>📶 WiFi</li>
+    <li>🔐 Lockers</li>
+    <li>🚿 Regaderas</li>
+    <li>🔥 Sauna</li>
+  </ul>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
